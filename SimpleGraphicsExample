@@ -1,0 +1,39 @@
+import javax.swing.*;
+import java.awt.*;
+
+public class SimpleGraphicsExample extends JFrame {
+
+    public SimpleGraphicsExample() {
+        setTitle("Simple Graphics Example");
+        setSize(400, 300); // Set window size
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Close on exit
+        setLocationRelativeTo(null); // Center the window
+
+        // Create a custom JPanel for drawing
+        DrawingPanel panel = new DrawingPanel();
+        add(panel); // Add the panel to the frame
+
+        setVisible(true); // Make the frame visible
+    }
+
+    // Custom JPanel for drawing
+    class DrawingPanel extends JPanel {
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g); // Call the superclass method
+
+            // Cast Graphics to Graphics2D for more advanced features if needed
+            Graphics2D g2d = (Graphics2D) g;
+
+            // Set the drawing color to red
+            g2d.setColor(Color.RED);
+
+            // Draw a filled rectangle at (50, 50) with width 100 and height 75
+            g2d.fillRect(50, 50, 100, 75);
+        }
+    }
+
+    public static void main(String[] args) {
+        // Run the GUI on the Event Dispatch Thread (EDT)
+        SwingUtilities.invokeLater(() -> new SimpleGraphicsExample());
+    }
